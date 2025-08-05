@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: mynginx_backend
+    container_name: mynginx_backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: mynginx_frontend
+    container_name: mynginx_frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
