@@ -17,7 +17,7 @@ start: ## Start all or c=<name> containers in background
 stop: ## Stop all or c=<name> containers
 	@$(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) stop $(c)
 
-re: stop up ## Restart all or c=<name> containers
+re: down up ## Restart all or c=<name> containers
 
 logs: ## Show logs for all or c=<name> containers
 	@$(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) logs --tail=100 -f $(c)
